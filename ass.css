@@ -1,0 +1,50 @@
+*{
+    padding: 0; 
+    margin: 0;
+    box-sizing: border-box;
+    /* color: black; */
+}
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 3rem;
+    background-color: #ccc;
+    /* transform: scale(0); */
+    /* transform: rotateX(90deg); */
+    animation-name: size;
+    animation-duration: 4s;
+    animation-fill-mode: forwards;
+    position: relative;
+    top: -1000px;
+}
+
+.container .image{
+    box-shadow: 0px 0px 5px black;
+    border-radius: 10px;
+    transition: transform  0.6s linear;
+}
+
+.container .image:hover{
+    transform: scale(1.1);
+}
+.container .image img{
+    width: 100%;
+}
+
+@keyframes size {
+    0%{
+        
+    } 
+
+    85%{
+        transform: translateY(1200px);
+    }
+
+    100%{
+        /* transform: scale(1); */
+        /* transform: rotateX(0deg); */
+        transform: translateY(1000px);
+    }
+}

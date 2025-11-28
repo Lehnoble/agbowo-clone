@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+
+  <style>
+    body {
+      font-family: system-ui, "Helvetica Neue", sans-serif;
+      background-color: blue;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: blue;
+    }
+
+    .magic-middle {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      height: 25rem;
+      width: 25rem;
+      border: 1px solid rgb(179, 172, 172);
+      background-color: orange;
+      border-radius: 50%;
+    }
+
+    .magic-middle h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .magic-middle p {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .magic-middle form {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .magic-middle form input {
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      color: blue;
+    }
+
+    .magic-middle form input[type="submit"] {
+      border: 1px solid rgb(255, 255, 255);
+      background: transparent;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .magic-middle form input[type="submit"]:hover {
+      background-color: blue;
+      color: white;
+      border-color: blue;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 60%;
+      max-width: 80%;
+      text-align: center;
+      color: blue;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .rotateable{
+      transition: all 100ms;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="magic-middle">
+      <h1>8 Ball</h1>
+      <p>Ask a question and shake the 8 ball!</p>
+      <form action="" id="question-form">
+        <input type="text" name="question" id="question" />
+        <input type="submit" value="Shake!" onclick="displayModal()" id="magic-shake"/>
+      </form>
+    </div>
+  </main>
+
+  <!-- Result modal -->
+  <div id="result-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h1>8 Ball</h1>
+      <p id="result"></p>
+    </div>
+  </div>
+  <script>
+
+
+    function displayModal() {
+      const wiggletime = 100;
+      function shake(ball) {
+        ball.classList.add("rotateable");
+        ball.style.marginLeft= "20px";
+        setTimeout(function() {
+          ball.style.marginLeft = "-20px";
+          setTimeout(function() {
+            ball.style.marginLeft = "0px";
+          }, wiggletime);
+
+      }, wiggletime);
+      return true;
+    }
+
+    document.querySelector("#magic-shake").addEventListener('click', () => {
+      shake(document.querySelector(".magic-middle"));
+      });
+
+      // Adding Event listener to the form to prevent Reloading
+      let form = document.getElementById("question-form")
+      function handleSubmit() {
+        event.preventDefault();
+      }
+      form.addEventListener("submit", handleSubmit)
+
+      // Getting Value of Input Field
+      let question = document.querySelector("#question");
+      let questionValue = question.value.trim();
+
+      //   [Shake] Responses Array
+      const responses = [
+        "It is certain.",
+        "It is decidedly so.",
+        "Without a doubt.",
+        "Yes - definitely.",
+        "You may rely on it.",
+        "As I see it, yes.",
+        "Most likely.",
+        "Outlook good.",
+        "Yes.",
+        "Signs point to yes.",
+        "Reply hazy, try again.",
+        "Ask again later.",
+        "Better not tell you now.",
+        "Cannot predict now.",
+        "Concentrate and ask again.",
+        "Don't count on it.",
+        "My reply is no.",
+        "My sources say no.",
+        "Outlook not so good.",
+        "Very doubtful.",
+      ];
+
+      // Generating a random number from 0 and 19
+      randomNum = Math.floor(Math.random() * 20);
+
+      // Using the random Number to select responses from the array
+      let response = responses[randomNum];
+
+      // Display the responses in a modal
+      let modal = document.querySelector(".modal"); 
+      let modalText = document.querySelector("#result");
+      modalText.innerHTML = response;
+      if (questionValue === "") {
+        alert("Ask the Magic Ball a question!!!")
+      }
+      else {
+        modal.style.display = "block";
+      }
+      // Close the modal
+      let close = document.querySelector(".close");
+      close.addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+
+      // Clear the input field
+      question.value = "";
+
+      // Focus the input field
+      question.focus();
+
+
+    }
+  </script>
+</body>
+
+</html>
